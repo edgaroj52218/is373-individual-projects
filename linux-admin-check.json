@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-01T17:17:13.464177+00:00",
+  "environment": "Local FastAPI with live OpenAI requests",
+  "checks": [
+    {
+      "passed": true,
+      "trace": {
+        "question": "how do I switch from sudo user to root user?",
+        "mode": "Vector search",
+        "hit": {
+          "id": "SUDO-root-shell",
+          "heading": "Open a root login shell from a sudo-authorized user",
+          "passage": "For a user already authorized by the sudo policy, sudo -i starts the target user's login shell. The default target user is root, so running sudo -i without a username opens a root login shell. The shell reads the target user's login startup files.",
+          "url": "https://github.com/trifectatechfoundation/sudo-rs/blob/d403da3ca24f4ffdc675135d771fb0c9944aa81c/docs/man/sudo.8.md#L67-L148",
+          "score": 0.4848008839377312
+        },
+        "answer": "To switch from a sudo user to the root user, you can use the following command:\n\n```bash\nsudo -i\n```\n\nThis command will start a root login shell.",
+        "model": "gpt-4o-mini",
+        "status": ""
+      }
+    },
+    {
+      "passed": true,
+      "trace": {
+        "question": "How do I set up ufw?",
+        "mode": "Vector search",
+        "hit": {
+          "id": "FW-setup",
+          "heading": "Set up UFW on Ubuntu and inspect the firewall rules",
+          "passage": "Ubuntu uses ufw for its host firewall. It is initially disabled. If you administer the machine over SSH, allow the SSH port you actually use before enabling the firewall. For SSH on the standard port, the guide\u2019s example is sudo ufw allow 22. Run sudo ufw enable to activate the firewall. Run sudo ufw status numbered to inspect the active rules and their numbers.",
+          "url": "https://github.com/canonical/ubuntu-server-documentation/blob/8b5d700d9008122147dce1b5479f8f85bdf791de/docs/how-to/security/firewalls.md#L14-L85",
+          "score": 0.6728230993305229
+        },
+        "answer": "To set up ufw on Ubuntu, follow these steps:\n\n1. If you administer the machine over SSH, allow the SSH port you actually use before enabling the firewall. For example, if you are using the standard SSH port (22), run:\n\n```bash\nsudo ufw allow 22\n```\n\n2. After allowing the necessary ports, enable the firewall by running:\n\n```bash\nsudo ufw enable\n```\n\n3. To inspect the active rules and their numbers, use:\n\n```bash\nsudo ufw status numbered\n```\n\nExample output for the status command might look like this:\n\n```\nStatus: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22                         ALLOW       Anywhere\n[ 2] 22 (v6)                    ALLOW       Anywhere (v6)\n```",
+        "model": "gpt-4o-mini",
+        "status": ""
+      }
+    }
+  ]
+}

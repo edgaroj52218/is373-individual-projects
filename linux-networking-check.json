@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-01T16:56:10.127611+00:00",
+  "execution": "Local FastAPI route with real OpenAI calls",
+  "passed": true,
+  "checks": {
+    "real_vector_retrieval": true,
+    "correct_stored_chunk": true,
+    "pinned_citation": true,
+    "model_answer_returned": true,
+    "read_only_command": true,
+    "gateway_field": true
+  },
+  "trace": {
+    "question": "How can I check the default gateway on my Ubuntu VM and identify its address in the output?",
+    "mode": "Vector search",
+    "hit": {
+      "id": "NET-gateway",
+      "heading": "Check the default gateway",
+      "passage": "You can also use the `ip` command to verify your default gateway configuration:\n\nip route show\n\ndefault via 10.102.66.1 dev eth0 proto dhcp src 10.102.66.200 metric 100\n10.102.66.0/24 dev eth0 proto kernel scope link src 10.102.66.200\n10.102.66.1 dev eth0 proto dhcp scope link src 10.102.66.200 metric 100",
+      "url": "https://github.com/canonical/ubuntu-server-documentation/blob/8b5d700d9008122147dce1b5479f8f85bdf791de/docs/explanation/networking/configuring-networks.md#L217-L229",
+      "score": 0.6894255130797243
+    },
+    "answer": "To check the default gateway on your Ubuntu VM, you can use the command:\n\n```\nip route show\n```\n\nThe output will display the default gateway configuration. In the provided evidence, the line:\n\n```\ndefault via 10.102.66.1 dev eth0 proto dhcp src 10.102.66.200 metric 100\n```\n\nindicates that the default gateway address is `10.102.66.1`.",
+    "model": "gpt-4o-mini",
+    "status": ""
+  }
+}

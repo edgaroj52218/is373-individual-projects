@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-01T00:48:47.990744+00:00",
+  "execution": "Local FastAPI TestClient through POST /api/rag/ask. Real provider enabled.",
+  "trace": {
+    "question": "How do I publish a Docker port only on localhost, and which older versions have a limitation?",
+    "mode": "Vector search",
+    "hit": {
+      "id": "D2-localhost",
+      "heading": "Publishing a port only on localhost",
+      "passage": "Publishing container ports is insecure by default. Meaning, when you publish\na container's ports it becomes available not only to the Docker host, but to\nthe outside world as well.\n\nIf you include the localhost IP address (`127.0.0.1`, or `::1`) with the\npublish flag, only the Docker host can access the published container port.\n\n$ docker run -p 127.0.0.1:8080:80 -p '[::1]:8080:80' nginx\n\nIn releases older than 28.0.0, hosts within the same L2 segment (for example,\nhosts connected to the same network switch) can reach ports published to localhost.",
+      "url": "https://github.com/docker/docs/blob/d24e3d8c6ef857fb3d9c72d801c22a927fcffe8f/content/manuals/engine/network/port-publishing.md#L40-L58",
+      "score": 0.7343553957337243
+    },
+    "answer": "To publish a Docker port only on localhost, you can use the following command:\n\n```\n$ docker run -p 127.0.0.1:8080:80 -p '[::1]:8080:80' nginx\n```\n\nIn releases older than 28.0.0, hosts within the same L2 segment can reach ports published to localhost.",
+    "model": "gpt-4o-mini",
+    "status": ""
+  },
+  "checks": {
+    "real_vector_retrieval": true,
+    "correct_stored_chunk": true,
+    "pinned_citation": true,
+    "model_answer_returned": true,
+    "loopback_binding": true,
+    "version_warning": true
+  },
+  "passed": true,
+  "import": {
+    "source": "https://docs.docker.com/engine/network/port-publishing/",
+    "source_revision": "d24e3d8c6ef857fb3d9c72d801c22a927fcffe8f",
+    "imported": "2026-12-01T00:47:49+00:00",
+    "stored_chunk_ids": [
+      "D2-ports",
+      "D2-bridge",
+      "D2-localhost"
+    ],
+    "embedded_chunk_count": 3,
+    "embedding_model": "text-embedding-3-small"
+  }
+}
