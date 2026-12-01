@@ -18,19 +18,19 @@
 
 **Question tested.** How can I check the default gateway on my Ubuntu VM and identify its address in the output?
 
-Edgar chose Linux networking because he has more hands-on experience with Ubuntu virtual machines and troubleshooting connections. The app imports three read-only examples from Canonical's Ubuntu Server guide covering network interfaces, interface addresses, and the default gateway.
+Edgar chose Linux networking because he has more hands-on experience with Ubuntu virtual machines and troubleshooting connections. The app imports five passages covering interfaces, addresses, the default gateway, UFW setup and a sudo-authorized root shell. Sources include two Ubuntu Server guides and the sudo-rs manual.
 
 | Stage | Local result |
 |---|---|
-| Import | The import record at `/rag/import` shows the pinned revision, license, selected source lines and the three stored passages. |
+| Import | The import record at `/rag/import` shows the pinned revision, license, selected source lines and the stored passages. |
 | Retrieval | SQLite ranked the stored OpenAI embeddings against the question. The first result was `NET-gateway` with cosine similarity 0.689. |
 | Generation | GPT-4o mini returned `ip route show` and identified the address after `default via` in Ubuntu's example output. |
 
 [Actual Linux check and model answer](linux-networking-check.json) | [Pinned Ubuntu source lines](https://github.com/canonical/ubuntu-server-documentation/blob/8b5d700d9008122147dce1b5479f8f85bdf791de/docs/explanation/networking/configuring-networks.md#L217-L229) | [Application repository and issues](https://github.com/edgaroj52218/my-app-studio) | [Earlier Docker prototype check](review2-local-check.json)
 
-**Implementation choice.** The Build extends the existing FastAPI site. With three chunks, SQLite can store every vector and compare them directly. Chroma and a separate Flask service would add setup for this small collection. A graph may help with questions spanning several related entities. This question can be answered from one passage.
+**Implementation choice.** The Build extends the existing FastAPI site. With five chunks, SQLite can store every vector and compare them directly. Chroma and a separate Flask service would add setup for this small collection. A graph may help with questions spanning several related entities. This question can be answered from one passage.
 
-**Checks and limits.** Four dedicated application tests and the mobile browser journey passed locally. The browser journey exercises the keyless keyword fallback. The separate live check used real OpenAI calls and passed six assertions. Coverage is limited to the three imported examples. Public deployment and a hosted retest are pending.
+**Checks and limits.** Five dedicated application tests and the mobile browser journey passed locally. The browser journey exercises the keyless keyword fallback. The separate live check used real OpenAI calls and passed six assertions. Two additional live checks retrieved the firewall and sudo passages for manually typed questions. [Actual UFW and root-shell responses](linux-admin-check.json). Coverage is limited to the imported topics. Public deployment and a hosted retest are pending.
 
 **Contribution and help.** Edgar selected the Linux focus, supplied the resume, identified IT490 as completed, and configured the model key. Codex updated the portfolio and retrieval pipeline and ran the checks.
 
