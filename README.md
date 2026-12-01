@@ -1,3 +1,40 @@
+# Review 2 · Individual Build
+
+<a name="review-2-portfolio"></a>
+
+## 1. Portfolio + career research
+
+**Target reader and role.** An IT hiring manager looking for an entry-level Technical Support Specialist with Linux and networking experience. The existing [hosted portfolio](https://edgarstevenojeda.site/) was verified before these edits. The Review 2 changes have been checked locally. Public deployment and the hosted retest are pending.
+
+**What changed.** The homepage introduces Edgar Steven Ojeda, names the target role and links to three projects. The first case study describes Edgar’s UFW and PHP session work on the IT490 team’s four-VM system. The other projects show the FastAPI deployment and the individual Docker question-answering app. The résumé and unfinished case studies are labeled.
+
+**Why the first project is IT490.** The Essex County College Network Aide posting emphasized network troubleshooting and documentation. Putting a concrete Linux networking contribution first gives a reviewer evidence for those responsibilities. A separate case-study page leaves room for technical detail while keeping the introduction short. The team repository confirms membership. A specific firewall change and before-and-after result still need to be added. [Employer posting](https://essex.peopleadmin.com/postings/4793) · [Review 1 comparison](#employer-research) · [IT490 repository](https://github.com/kategomezb/Survivalists-IT490)
+
+**Actual check.** A Chromium test at 390 pixels followed “Explore my work,” opened the IT490 contribution, navigated to Docker Q&A, submitted the keyword preview and opened the cited stored chunk. The page fit the viewport. All three browser tests passed locally. The earlier successful deployment run covers the previously hosted version. [App repository and issues](https://github.com/edgaroj52218/my-app-studio) · [Earlier deployment check](https://github.com/edgaroj52218/my-app-studio/actions/runs/46531051075)
+
+<a name="review-2-rag"></a>
+
+## 2. RAG app + technical research
+
+**Question tested.** “How do I publish a Docker port only on localhost, and which older versions have a limitation?”
+
+| Stage | Observed locally on November 30, Eastern |
+|---|---|
+| Import | Imported three passages from one pinned version of Docker’s *Port publishing and mapping*. The import record preserves the revision, line ranges, license and changes to formatting. |
+| Storage | SQLite stored three source IDs and three `text-embedding-3-small` document vectors. The example and the version warning occupy the same chunk, `D2-localhost`. |
+| Retrieval | The app embedded the question and ranked the stored vectors using cosine similarity. `D2-localhost` ranked first at 0.734. |
+| Generation | GPT-4o mini used the retrieved passage to generate a loopback mapping and the pre-28.0.0 same-L2 warning. Six checks on the saved trace passed, including the stored chunk, citation, port mapping and version warning. |
+
+[Actual question, passage, generated answer and checks](review2-local-check.json) · [Imported Docker source lines](https://github.com/docker/docs/blob/d24e3d8c6ef857fb3d9c72d801c22a927fcffe8f/content/manuals/engine/network/port-publishing.md#L40-L58) · [Source license](https://github.com/docker/docs/blob/d24e3d8c6ef857fb3d9c72d801c22a927fcffe8f/LICENSE) · [Research and alternatives](#architecture-decision) · [Application issues](https://github.com/edgaroj52218/my-app-studio/issues)
+
+**Implementation choice.** The Build extends the existing FastAPI site. With three chunks, SQLite can store every vector and compare them directly. Chroma and a separate Flask service would add setup for this small collection. A graph may help with questions spanning several related entities. This question can be answered from one passage.
+
+**Checks and limits.** Four dedicated tests passed locally, including repeat import, a missing-evidence keyword query and provider wiring. Only the wiring test substitutes model functions. The saved live check used real OpenAI APIs. The broader local non-browser suite had 118 passes, two skips and three Windows permission failures. Those same three also failed against the unmodified starting version in this environment. One live question establishes this example. Broader retrieval quality, the public app at `/rag`, the hosted import record at `/rag/import` and the post-deployment check are pending.
+
+**Contribution and help.** Edgar selected the target role, projects, approved Docker source and research direction in Review 1, provided the local model configuration and authorized the live check. Codex drafted these portfolio changes, implemented the import, retrieval and generation paths, and ran the checks. Personal browser observations and peer feedback can be added after Edgar and a reviewer try the published version.
+
+## Review 1 · Original planning record
+
 # 1. Portfolio + Career Research
 
 ## Research Review Index
