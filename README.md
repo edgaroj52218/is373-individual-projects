@@ -4,17 +4,19 @@
 
 ## 1. Portfolio + career research
 
-**Target reader and role.** An IT hiring manager looking for an entry-level Technical Support Specialist with Linux and networking experience. The existing [hosted portfolio](https://edgarstevenojeda.site/) was verified before these edits. The Review 2 changes have been checked locally. Public deployment and the hosted retest are pending.
+**Target reader and role.** An IT hiring manager looking for an entry-level Technical Support Specialist with Linux and networking experience. The [hosted portfolio](https://edgarstevenojeda.site/) is live. The public homepage, [IT490 case study](https://edgarstevenojeda.site/projects/it490) and [resume PDF](https://edgarstevenojeda.site/static/Edgar_Ojeda_Resume.pdf) returned HTTP 200 after deployment.
 
 **What changed.** The homepage introduces Edgar Steven Ojeda, names the target role and links to three projects. The first case study describes Edgar’s UFW and PHP session work on the IT490 team’s four-VM system. The other projects show the FastAPI deployment and the individual Linux Networking Assistant. The Resume section summarizes those three projects and opens the original PDF in a new tab. IT490 is marked completed.
 
 **Why the first project is IT490.** The Essex County College Network Aide posting emphasized network troubleshooting and documentation. Putting a concrete Linux networking contribution first gives a reviewer evidence for those responsibilities. A separate case-study page leaves room for technical detail while keeping the introduction short. The team repository confirms membership. A specific firewall change and before-and-after result still need to be added. [Employer posting](https://essex.peopleadmin.com/postings/4793) · [Review 1 comparison](#employer-research) · [IT490 repository](https://github.com/kategomezb/Survivalists-IT490)
 
-**Actual check.** A Chromium test at 390 pixels followed “Explore my work,” opened the IT490 contribution, navigated to Linux Q&A, submitted the keyword preview and opened the cited stored chunk. The page fit the viewport. All three browser tests passed locally. The earlier successful deployment run covers the previously hosted version. [App repository and issues](https://github.com/edgaroj52218/my-app-studio) · [Earlier deployment check](https://github.com/edgaroj52218/my-app-studio/actions/runs/46531051075)
+**Actual check.** A Chromium test at 390 pixels followed “Explore my work,” opened the IT490 contribution, navigated to Linux Q&A, submitted the keyword preview and opened the cited stored chunk. The page fit the viewport. All three browser tests passed locally. The Review 2 production workflow passed its Linux, Windows and deployment jobs. [App repository and issues](https://github.com/edgaroj52218/my-app-studio) · [Production workflow](https://github.com/edgaroj52218/my-app-studio/actions/runs/46706223117)
 
 <a name="review-2-rag"></a>
 
 ## 2. RAG app + technical research
+
+[Hosted Linux Q&A](https://edgarstevenojeda.site/rag) · [Hosted import record and stored gateway passage](https://edgarstevenojeda.site/rag/import#NET-gateway) · [Actual hosted check](review2-hosted-check.json)
 
 **Question tested.** How can I check the default gateway on my Ubuntu VM and identify its address in the output?
 
@@ -30,7 +32,7 @@ Edgar chose Linux networking because he has more hands-on experience with Ubuntu
 
 **Implementation choice.** The Build extends the existing FastAPI site. With five chunks, SQLite can store every vector and compare them directly. Chroma and a separate Flask service would add setup for this small collection. A graph may help with questions spanning several related entities. This question can be answered from one passage.
 
-**Checks and limits.** Five dedicated application tests and the mobile browser journey passed locally. The browser journey exercises the keyless keyword fallback. The separate live check used real OpenAI calls and passed six assertions. Two additional live checks retrieved the firewall and sudo passages for manually typed questions. [Actual UFW and root-shell responses](linux-admin-check.json). Coverage is limited to the imported topics. Public deployment and a hosted retest are pending.
+**Checks and limits.** Five dedicated application tests and the mobile browser journey passed locally. The browser journey exercises the keyless keyword fallback. The separate live check used real OpenAI calls and passed six assertions. Two additional live checks retrieved the firewall and sudo passages for manually typed questions. [Actual UFW and root-shell responses](linux-admin-check.json). Coverage is limited to the imported topics. On December 1, the public API retrieved NET-gateway and GPT-4o mini identified the gateway after `default via`. All six hosted assertions passed.
 
 **Contribution and help.** Edgar selected the Linux focus, supplied the resume, identified IT490 as completed, and configured the model key. Codex updated the portfolio and retrieval pipeline and ran the checks.
 
