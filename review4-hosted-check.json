@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-12-11T00:31:46-05:00",
+  "checked_by": "Codex",
+  "site": "https://edgarstevenojeda.site",
+  "method": "Anonymous GET requests to the hosted portfolio and source register, and one POST to /api/rag/ask for each recorded Review 4 question.",
+  "portfolio": {
+    "http_status_by_route": {
+      "/": 200,
+      "/projects/it490": 200,
+      "/projects/career-pathway-explorer": 200,
+      "/static/Edgar_Ojeda_Resume.pdf": 404,
+      "/rag": 200,
+      "/rag/import": 200
+    },
+    "guest_nav_has_login_and_no_member_space": true,
+    "role_is_visible_on_homepage": true,
+    "homepage_links_to_both_case_studies": true,
+    "it490_article_names_ufw_and_php_session_work": true,
+    "career_pathway_article_has_individual_contribution": [
+      "My contribution"
+    ],
+    "resume_request_links_to_linkedin": true,
+    "homepage_has_no_direct_resume_pdf_link": true
+  },
+  "rag": [
+    {
+      "kind": "supported",
+      "question": "How do I inspect the firewall rules, open a sudo shell and find the gateway?",
+      "http_status": 200,
+      "mode": "Vector search",
+      "status": "",
+      "model": "gpt-4o-mini",
+      "answer": "To inspect the firewall rules, open a sudo shell, and find the gateway, you can follow these steps:\n\n1. **Inspect the firewall rules**:\n   Use the following command to check the active firewall rules:\n\n   ```bash\n   sudo ufw status numbered\n   ```\n\n2. **Open a sudo shell**:\n   To open a root login shell, use the command:\n\n   ```bash\n   sudo -i\n   ```\n\n3. **Find the gateway**:\n   To verify your default gateway configuration, use the command:\n\n   ```bash\n   ip route show\n   ```\n\n   Example output:\n   ```\n   default via 10.102.66.1 dev eth0 proto dhcp src 10.102.66.200 metric 100\n   10.102.66.0/24 dev eth0 proto kernel scope link src 10.102.66.200\n   10.102.66.1 dev eth0 proto dhcp scope link src 10.102.66.200 metric 100\n   ```\n\nReferences:\n- For inspecting firewall rules: [FW-setup]\n- For opening a sudo shell: [SUDO-root-shell]\n- For finding the gateway: [NET-gateway]",
+      "hits": [
+        {
+          "id": "NET-gateway",
+          "score": 0.5370969574194389,
+          "url": "https://github.com/canonical/ubuntu-server-documentation/blob/8b5d700d9008122147dce1b5479f8f85bdf791de/docs/explanation/networking/configuring-networks.md#L217-L229",
+          "passage": "You can also use the `ip` command to verify your default gateway configuration:\n\nip route show\n\ndefault via 10.102.66.1 dev eth0 proto dhcp src 10.102.66.200 metric 100\n10.102.66.0/24 dev eth0 proto kernel scope link src 10.102.66.200\n10.102.66.1 dev eth0 proto dhcp scope link src 10.102.66.200 metric 100"
+        },
+        {
+          "id": "FW-setup",
+          "score": 0.5304141368280729,
+          "url": "https://github.com/canonical/ubuntu-server-documentation/blob/8b5d700d9008122147dce1b5479f8f85bdf791de/docs/how-to/security/firewalls.md#L14-L85",
+          "passage": "Ubuntu uses ufw for its host firewall. It is initially disabled. If you administer the machine over SSH, allow the SSH port you actually use before enabling the firewall. For SSH on the standard port, the guide’s example is sudo ufw allow 22. Run sudo ufw enable to activate the firewall. Run sudo ufw status numbered to inspect the active rules and their numbers."
+        },
+        {
+          "id": "SUDO-root-shell",
+          "score": 0.39019802626333944,
+          "url": "https://github.com/trifectatechfoundation/sudo-rs/blob/d403da3ca24f4ffdc675135d771fb0c9944aa81c/docs/man/sudo.8.md#L67-L148",
+          "passage": "For a user already authorized by the sudo policy, sudo -i starts the target user's login shell. The default target user is root, so running sudo -i without a username opens a root login shell. The shell reads the target user's login startup files."
+        }
+      ],
+      "retrieved_ids_found_in_import_view": [
+        "NET-gateway",
+        "FW-setup",
+        "SUDO-root-shell"
+      ]
+    },
+    {
+      "kind": "unsupported",
+      "question": "Who won Wimbledon?",
+      "http_status": 200,
+      "mode": "Vector search",
+      "status": "I couldn't find a close enough match in the imported guides. Use the source import link below to see the topics covered.",
+      "model": null,
+      "answer": null,
+      "hits": [],
+      "retrieved_ids_found_in_import_view": []
+    }
+  ]
+}
