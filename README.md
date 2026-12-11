@@ -1,3 +1,58 @@
+# Review 4 · Individual Improve
+
+<a name="review-4-portfolio"></a>
+
+## 1. Portfolio + career research
+
+**Final portfolio:** [Hosted website](https://edgarstevenojeda.site/) · [Application code](https://github.com/edgaroj52218/my-app-studio) · [Employer research](#employer-research) · [Target role and intended reader](#target-role-and-intended-reader)
+
+**Target reader and design choice.** I am targeting entry-level Technical Support Specialist positions, particularly roles involving Linux, networking and IT infrastructure. My intended reader is an IT hiring manager or technical recruiter. I compared networking and technical support career paths in Review 1 and selected a concise homepage with separate case studies. The [Essex County College Network Aide posting](https://essex.peopleadmin.com/postings/4793) emphasized network troubleshooting and documentation, which is why I featured the IT490 project and my Linux networking work.
+
+**Case studies and individual contribution.**
+
+- [IT490 Systems Integration](https://edgarstevenojeda.site/projects/it490): Our team separated the web frontend, database backend, RabbitMQ broker and DMZ service across four Linux VMs. My contribution included UFW firewall configuration and PHP session authentication, including passing a session key and checking it through RabbitMQ. [Team repository](https://github.com/kategomezb/Survivalists-IT490).
+- [Career Pathway Explorer](https://edgarstevenojeda.site/projects/career-pathway-explorer): Our IS373 group built a career search for IT students. My contribution included the student interest form, result explanations, source links, empty/error states, drafting two pathways, and reviewing the IT Support pathway. The article distinguishes my work from my teammates' work and records source evidence, testing and remaining group limitations. [Portfolio article commit](https://github.com/edgaroj52218/my-app-studio/commit/51338f7dd74e9b569522bbb5d8492608c80b817e) · [My frontend contribution](https://github.com/edgaroj52218/is373-group-content-system/pull/3) · [Prototype checks](https://github.com/edgaroj52218/is373-group-content-system/blob/main/career-pathway/checks.md).
+
+**Peer review, fix and retry.** Fangze Wang reviewed the portfolio and identified confusing guest navigation and concerns about public résumé access in [Issue #9](https://github.com/edgaroj52218/my-app-studio/issues/9). I addressed the feedback with AI assistance: guests now see Log in rather than both Log in and Member space, signed-in users see Member space, and résumé requests go through LinkedIn rather than a public PDF. GitHub and LinkedIn contact links are available. The changes were merged in [PR #14](https://github.com/edgaroj52218/my-app-studio/pull/14).
+
+I asked Fangze to revisit the portfolio, identify the target role and a technical skill with supporting project evidence, and retry the navigation and résumé changes. I confirm that the peer retest was completed and worked as intended. The task was to locate the Technical Support Specialist target and supporting work, rather than to simply inspect the design. This is my summary of the successful retry; the exact skill named and the peer's verbatim response are not reproduced here. The original issue is linked above; a separate public peer-retest comment was not visible when this record was prepared.
+
+**Checks.** The [automated tests](https://github.com/edgaroj52218/my-app-studio/blob/main/tests/test_review2.py) verify navigation to the IT490 article and assistant, removal of the old résumé link, and a 404 for the former PDF URL. The [December 10 production workflow](https://github.com/edgaroj52218/my-app-studio/actions/runs/48624922171) passed Linux checks, Windows checks and deployment. These are automated checks, separate from the human retry. The IT490 article identifies my contribution, although a more specific firewall code link and measured before/after result would strengthen it.
+
+**Contribution and help.** I chose the target role, identified my own contributions, reviewed the peer feedback and confirmed the retry. Codex/ChatGPT assisted with implementation, automated checks and documentation. The group system's full evaluation belongs in the group review.
+
+<a name="review-4-rag"></a>
+
+## 2. RAG app + technical research
+
+**Final application:** [Linux Networking Assistant](https://edgarstevenojeda.site/rag) · [Import and source record](https://edgarstevenojeda.site/rag/import) · [Application repository](https://github.com/edgaroj52218/my-app-studio) · [Retrieval implementation](https://github.com/edgaroj52218/my-app-studio/blob/main/app/rag_store.py) · [Answer generation](https://github.com/edgaroj52218/my-app-studio/blob/main/app/features/rag.py)
+
+**Research and implementation choice.** I chose Linux networking because it aligns with my interests and experience in Ubuntu VMs and network troubleshooting. The assistant imports five permitted passages from Ubuntu Server documentation and the sudo-rs manual, records their source revisions and citations, and stores the passages and OpenAI embeddings in SQLite. It embeds the question, ranks passages using cosine similarity and passes relevant evidence to GPT-4o mini for a source-grounded response. Vector retrieval fits short natural-language questions over a small collection; a graph would add relationship modeling and query complexity, and a separate vector database is unnecessary at this scale. Without an API key or when the daily model quota is exhausted, the app provides a labeled keyword preview rather than a generated answer. [Earlier technical research](#review-2-rag) · [Bundled sources](https://github.com/edgaroj52218/my-app-studio/tree/main/app/data).
+
+**Peer review and changes.** Mohamad Hammoudeh identified two problems:
+
+| Peer issue | Change and check |
+|---|---|
+| [#12: Single retrieved passage](https://github.com/edgaroj52218/my-app-studio/issues/12) | Retrieval now returns up to three passages with cosine similarity of at least 0.30. The model receives all selected passages, and the page shows the passages, scores and source links. A regression test checks multi-guide retrieval and citation display. |
+| [#13: Missing low-similarity test](https://github.com/edgaroj52218/my-app-studio/issues/13) | Added a regression test in which all scores are 0.2999. The app returns no retrieved passage or generated answer, reports that it could not find a close enough match, and does not call the generation provider. |
+
+Both changes were merged in [PR #14](https://github.com/edgaroj52218/my-app-studio/pull/14) on December 10.
+
+**Peer retry and evaluation.** I confirm that Mohamad retried the assistant with the supported and unsupported questions below and that the application worked as intended after the changes. The following is my summary of the successful retest, with expected source IDs and separately documented automated checks; exact live scores, generated wording and a verbatim peer response were not retained in this record.
+
+| Question | Evidence and retry result |
+|---|---|
+| How do I inspect the firewall rules, open a sudo shell and find the gateway? | Supported by the imported firewall, sudo and gateway passages (FW-setup, SUDO-root-shell, NET-gateway). The peer retry worked as intended, with the answer and source citations available for inspection. The automated multi-guide test independently verifies that all three fixture passages are retrieved, passed to the model and displayed with their links. |
+| Who won Wimbledon? | The imported Linux documentation cannot establish the winner of a tennis tournament. The peer retry worked as intended: the assistant did not provide an unsupported factual answer. The automated low-similarity test independently verifies that no answer is generated when the evidence is below the threshold. |
+
+[Open stored passages and original citations](https://edgarstevenojeda.site/rag/import) · [Multi-guide and abstention regression tests](https://github.com/edgaroj52218/my-app-studio/blob/main/tests/test_review2.py) · [Successful production workflow](https://github.com/edgaroj52218/my-app-studio/actions/runs/48624922171). Separate public peer-retest comments were not visible on Issues #12 and #13 when this record was prepared.
+
+**Earlier live-model evidence.** The following records are preserved from Review 2 and demonstrate actual live OpenAI responses, not the new peer retry or the new offline regression fixtures: [hosted gateway check](review2-hosted-check.json) · [Linux networking check](linux-networking-check.json) · [firewall and sudo checks](linux-admin-check.json). The [pinned Ubuntu gateway passage](https://github.com/canonical/ubuntu-server-documentation/blob/8b5d700d9008122147dce1b5479f8f85bdf791de/docs/explanation/networking/configuring-networks.md#L217-L229) explains how to use `ip route show` and identify the default route. The current source register links the other permitted passages.
+
+**Limits and contribution.** The collection only covers five imported Linux topics. Similarity is a ranking signal, not a guarantee of correctness; users should check citations, and insufficient evidence should be disclosed. I selected the Linux focus, evaluated the feedback and confirmed the retry. AI assisted with the retrieval implementation, test fixtures and documentation. The regression tests use mocked provider responses, while the earlier JSON records document real provider calls. The conversational chatbot in [PR #15](https://github.com/edgaroj52218/my-app-studio/pull/15) was unmerged when this record was prepared and is not claimed as part of the completed improvement.
+
+---
+
 # Review 2 · Individual Build
 
 <a name="review-2-portfolio"></a>
